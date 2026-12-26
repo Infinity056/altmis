@@ -1,0 +1,6 @@
+uretim/onbellek/
+uretim/liste.json
+uretim/*.log
+uretim/*.txt
+uretim/*.wav
+.DS_Store
