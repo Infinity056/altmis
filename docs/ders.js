@@ -47,11 +47,11 @@ ADIMLAR.ders=(k,n,g,bit)=>{
   L.forEach((l,q)=>{if(yeni){l.classList.add('yeni');l.style.animationDelay=q*.5+'s'}const en=$('[lang=en]',l);if(l.matches('p.satir')&&!l.classList.contains('olmaz')&&$('small',l)&&!/[→+]/.test(en.textContent)){l.tabIndex=0;l.setAttribute('role','button');const c=()=>SES.cal(n,'en',en.textContent.replace(/ — /g,' '));l.onclick=c;l.onkeydown=z=>{if(z.key==='Enter')c()}}T.append(l)})};
  const soyle=async t=>{SM.innerHTML=ing(t);const b=$$('b',SM);let q=0;return SES.anlat(n,t,(d)=>{b.forEach(z=>z.classList.remove('an'));if(d==='en')b[q++]?.classList.add('an')})};
  const ileriAc=(ad='Devam et')=>{B.hidden=false;B.disabled=false;B.innerHTML=ad};
- const git=async j=>{SES.sus();const m=++no;i=j;durdu=false;if(i>=D.length)return bitis();$('.ilerleme i',bar).style.width=(i/D.length*100)+'%';$('[data-g]',bar).disabled=i<1;
+ const git=async j=>{SES.sus();const m=++no;B.dataset.sur=B.dataset.ses='';i=j;durdu=false;if(i>=D.length)return bitis();$('.ilerleme i',bar).style.width=(i/D.length*100)+'%';$('[data-g]',bar).disabled=i<1;
   const x=D[i];X.innerHTML='';SM.textContent='';tahtaKur(i);if(innerWidth<900)e.scrollIntoView({block:'start',behavior:'auto'});
   if(x.soru||x.yazdir){B.hidden=true;const s=x.soru||x.yazdir;x.soru?sec(x,m):yazdir(x,m);if(/___/.test(s)){SM.innerHTML=ing(s);await SES.cal(n,'tr','Boşluğa ne gelir?')}else await soyle(s);return}
   if(x.soylet){B.hidden=true;soylet(X,n,x.soylet,()=>ileriAc());const a=el('<button class="sade">Şimdi söyleyemem, geç</button>');a.onclick=()=>git(i+1);X.append(a);if(x.s&&!await soyle(x.s))return;if(m===no)SES.cal(n,'en',x.soylet);return}
-  B.hidden=false;B.disabled=false;B.innerHTML=IK.dur+'Duraklat';const ok=await soyle(x.s);if(m!==no||durdu)return;if(!ok){ileriAc(SES.bozuk?'Sesi aç':'Devam et');B.dataset.ses=SES.bozuk?1:'';return}
+  B.hidden=false;B.disabled=false;B.innerHTML=IK.dur+'Duraklat';const ok=await soyle(x.s);if(m!==no||durdu)return;if(!ok){/* söz istendi ya da tahtaya dokunuldu: aynı yerden sürdür */if(SES.bozuk){ileriAc('Sesi aç');B.dataset.ses=1}else{ileriAc(IK.oyna+'Sürdür');B.dataset.sur=1}return}
   await bekle(700);if(m===no&&!durdu)git(i+1)};
  const sec=(x,m)=>{const L=karis(x.sec.map((s,q)=>Array.isArray(s)?{t:s[0],n:s[1]}:{t:s,ok:1}));const d=el('<div class="secenekler"></div>'),f=el('<div class="geri" role="status"></div>');L.forEach(o=>{const b=el(`<button class="sec" lang="en">${esc(o.t)}</button>`);b.onclick=async()=>{b.classList.add(o.ok?'dogru':'yanlis');f.className='geri '+(o.ok?'iyi':'kotu');f.innerHTML='';
    if(o.ok){$$('button',d).forEach(z=>z.disabled=true);ileriAc();const r=await soyle(x.ok);if(m===no&&r){await bekle(500);if(m===no)git(i+1)}}

@@ -30,13 +30,13 @@ const siradaki=()=>{for(let n=1;n<=TOPLAM;n++)if(!bittiMi(n))return n;return nul
 /* ---- ders verisi ---- */
 const VERI={};window.GUN=(n,o)=>VERI[n]=o;
 const yukle={};
-function dersYukle(n){return yukle[n]||(yukle[n]=VERI[n]?Promise.resolve(VERI[n]):new Promise((ok,no)=>{const s=document.createElement('script');s.src=`gun/${String(n).padStart(2,'0')}.js?v=1798319005`;s.onload=()=>ok(VERI[n]);s.onerror=()=>{delete yukle[n];s.remove();no(new Error('ders'))};document.head.append(s)}))}
+function dersYukle(n){return yukle[n]||(yukle[n]=VERI[n]?Promise.resolve(VERI[n]):new Promise((ok,no)=>{const s=document.createElement('script');s.src=`gun/${String(n).padStart(2,'0')}.js?v=1798319174`;s.onload=()=>ok(VERI[n]);s.onerror=()=>{delete yukle[n];s.remove();no(new Error('ders'))};document.head.append(s)}))}
 
 /* ---- ses: her günün kaydı tek dosyada, metinden konuma harita ---- */
 const SES={el:new Audio(),harita:{},url:{},simdi:null,no:0,hiz:1,bozuk:false};
 SES.el.preload='auto';
-SES.hazirla=function(n){const k=String(n).padStart(2,'0');return SES['p'+n]||(SES['p'+n]=fetch(`ses/${k}.json?v=1798319005`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{SES.harita[n]=j}).catch(()=>{delete SES['p'+n]}))};
-SES.dosya=function(n,f){const k=`${String(n).padStart(2,'0')}${f}`;return SES.url[k]||(SES.url[k]=fetch(`ses/${k}.mp3?v=1798319005`).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>URL.createObjectURL(b.type.startsWith('audio')?b:new Blob([b],{type:'audio/mpeg'}))).catch(e=>{delete SES.url[k];throw e}))};
+SES.hazirla=function(n){const k=String(n).padStart(2,'0');return SES['p'+n]||(SES['p'+n]=fetch(`ses/${k}.json?v=1798319174`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{SES.harita[n]=j}).catch(()=>{delete SES['p'+n]}))};
+SES.dosya=function(n,f){const k=`${String(n).padStart(2,'0')}${f}`;return SES.url[k]||(SES.url[k]=fetch(`ses/${k}.mp3?v=1798319174`).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>URL.createObjectURL(b.type.startsWith('audio')?b:new Blob([b],{type:'audio/mpeg'}))).catch(e=>{delete SES.url[k];throw e}))};
 const NEFES='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
 /* ilk dokunuşta ses öğesini aç (iOS) */
 addEventListener('pointerdown',()=>{if(!SES.acik){SES.acik=1;if(!SES.el.src){SES.el.src=NEFES;SES.el.play().catch(()=>{})}}},{capture:true});
