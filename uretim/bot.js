@@ -11,7 +11,9 @@ window.__bot=(n,yanlisOran)=>{SES.hiz=14;const g=()=>VERI[n];let son='',ay=0;win
  if(S){const b=[...k.querySelectorAll('.cevap-alt button')].pop();if(vis(b)&&b.textContent==='Devam et'){if(k.querySelector('.geri.kotu')&&!S._w)window.__log.push('DOĞRU CEVAP REDDEDİLDİ '+JSON.stringify(S._a));return b.click()}}
  if(k.querySelector('.sinif')){const D=g().ders;const x=k.querySelector('.etkilesim');const c=[...x.querySelectorAll('.sec')].filter(vis);if(c.length){const ok=c.find(b=>D.some(d=>d.sec&&d.sec[0]===b.textContent));if(ok)return ok.click()}const f=x.querySelector('form');if(f&&vis(f.querySelector('input'))){const d=D.find(d=>d.yazdir);yaz(f.querySelector('input'),d.cevap[0]);return f.requestSubmit()}
   const gg=x.querySelector('[data-g]');if(gg&&vis(gg)&&!gg._t){gg._t=1;return gg.click()}
-  const B=k.querySelector('.altbar .ana');if(/başlat|geç$/.test(B.textContent)&&vis(B))B.click();else if(vis(B)&&B.textContent==='Devam et'&&ay>15)B.click();return}
+  const bs=k.querySelector('[data-basla],.bitir');if(vis(bs))return bs.click();const dv=x.querySelector('.dv');if(vis(dv)&&ay>15)dv.click();return}
+ const cf=k.querySelector('.cift');if(cf){const a=[...cf.children[0].children].find(vis);if(a){a.click();[...cf.children[1].children].find(b=>b._p===a._p).click()}return}
+ if(k.querySelector('.kalanlar')){window.__log.push('KALAN ADIM');window.__bitti=1;clearInterval(t);return}
  const sy=k.querySelector('.soylet [data-g]');if(sy&&!sy._t){sy._t=1;return sy.click()}
  const kz=[...k.querySelectorAll('.kaset .ana')].find(b=>!b._t);if(kz){kz._t=1;return kz.click()}
  const o=[...k.querySelectorAll('.yan .sec')].filter(vis);if(o.length){const d=g().oku.sor;const t=k.querySelector('.yan .govde').textContent;const q=d.find(z=>z[0]===t);return o.find(b=>b.textContent===q[1][0]).click()}

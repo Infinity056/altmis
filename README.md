@@ -11,7 +11,7 @@ Yeni ders ekleme:
 
 1. `docs/gun/11.js` dosyasını öncekilerin biçiminde yazın, `docs/mufredat.js` içindeki `DERSLER` listesine ekleyin.
 2. `node isaretle.js yaz` (Türkçe anlatımdaki İngilizce kelimeleri işaretler), `node dene.js` (içerik denetimi).
-3. `node liste.js`, `sesuret.py en 0 1`, `sesuret.py tr`, `birlestir.py` (sesler).
+3. Sesler: `node liste.js`, `node gliste.js`, `gemini.py` (anahtar `~/.gemini_key`; ücretsiz katmanda model başına günde 10 istek), `gbolhep.sh` (cümlelere böler, kelime zamanlarını çıkarır), `gbirlestir.py`, `sesolc.py` (patlama/kesik ölçümü). Gemini kaydı denetimden geçmeyen İngilizce parçada eski Kokoro kaydı kullanılır; liste `eksik.json`, yeniden istek listesi `kalan.json`.
 4. `./surum.sh` ve gönderin.
 
-İngilizce sesler Kokoro (Apache 2.0) ile yerelde, Türkçe anlatım edge-tts ile üretildi.
+Türkçe anlatım ve İngilizcelerin çoğu Gemini TTS (anlatım: Charon, İngilizce: Sulafat), kalanı Kokoro (Apache 2.0).
