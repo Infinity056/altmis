@@ -30,13 +30,13 @@ const siradaki=()=>{for(let n=1;n<=TOPLAM;n++)if(!bittiMi(n))return n;return nul
 /* ---- ders verisi ---- */
 const VERI={};window.GUN=(n,o)=>VERI[n]=o;
 const yukle={};
-function dersYukle(n){return yukle[n]||(yukle[n]=VERI[n]?Promise.resolve(VERI[n]):new Promise((ok,no)=>{const s=document.createElement('script');s.src=`gun/${String(n).padStart(2,'0')}.js?v=1798319174`;s.onload=()=>ok(VERI[n]);s.onerror=()=>{delete yukle[n];s.remove();no(new Error('ders'))};document.head.append(s)}))}
+function dersYukle(n){return yukle[n]||(yukle[n]=VERI[n]?Promise.resolve(VERI[n]):new Promise((ok,no)=>{const s=document.createElement('script');s.src=`gun/${String(n).padStart(2,'0')}.js?v=1798471955`;s.onload=()=>ok(VERI[n]);s.onerror=()=>{delete yukle[n];s.remove();no(new Error('ders'))};document.head.append(s)}))}
 
 /* ---- ses: her günün kaydı tek dosyada, metinden konuma harita ---- */
 const SES={el:new Audio(),harita:{},url:{},simdi:null,no:0,hiz:1,bozuk:false};
 SES.el.preload='auto';
-SES.hazirla=function(n){const k=String(n).padStart(2,'0');return SES['p'+n]||(SES['p'+n]=fetch(`ses/${k}.json?v=1798319174`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{SES.harita[n]=j}).catch(()=>{delete SES['p'+n]}))};
-SES.dosya=function(n,f){const k=`${String(n).padStart(2,'0')}${f}`;return SES.url[k]||(SES.url[k]=fetch(`ses/${k}.mp3?v=1798319174`).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>URL.createObjectURL(b.type.startsWith('audio')?b:new Blob([b],{type:'audio/mpeg'}))).catch(e=>{delete SES.url[k];throw e}))};
+SES.hazirla=function(n){const k=String(n).padStart(2,'0');return SES['p'+n]||(SES['p'+n]=fetch(`ses/${k}.json?v=1798471955`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{SES.harita[n]=j}).catch(()=>{delete SES['p'+n]}))};
+SES.dosya=function(n,f){const k=`${String(n).padStart(2,'0')}${f}`;return SES.url[k]||(SES.url[k]=fetch(`ses/${k}.mp3?v=1798471955`).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>URL.createObjectURL(b.type.startsWith('audio')?b:new Blob([b],{type:'audio/mpeg'}))).catch(e=>{delete SES.url[k];throw e}))};
 const NEFES='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=';
 /* ilk dokunuşta ses öğesini aç (iOS) */
 addEventListener('pointerdown',()=>{if(!SES.acik){SES.acik=1;if(!SES.el.src){SES.el.src=NEFES;SES.el.play().catch(()=>{})}}},{capture:true});
@@ -90,12 +90,13 @@ function soylet(k,n,hedef,onBit){
 
 /* ---- simgeler ---- */
 const ik=p=>`<svg class="sim" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
-const IK={ses:ik('<path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500zM15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/>'),mik:ik('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11a6.500 6.500 0 0 0 13 0M12 17.500V21"/>'),el:ik('<path d="M8 13V5.500a1.500 1.500 0 0 1 3 0V11m0-6.500a1.500 1.500 0 0 1 3 0V11m0-4.500a1.500 1.500 0 0 1 3 0V14c0 4-2.500 7-6 7-3 0-4.500-1.500-6-4.500L3.500 13c-.6-1.300 1.200-2.300 2.200-1.200L8 14"/>'),carpi:ik('<path d="M6 6l12 12M18 6L6 18"/>'),tik:ik('<path d="M5 12.500l4.500 4.500L19 7"/>'),dur:ik('<path d="M8 5v14M16 5v14"/>'),oyna:ik('<path d="M8 5l11 7-11 7z"/>'),geri:ik('<path d="M14 6l-6 6 6 6"/>'),tekrar:ik('<path d="M5 12a7 7 0 1 0 2.500-5.400M5 4v4h4"/>')};
+const IK={ses:ik('<path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500zM15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/>'),mik:ik('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11a6.500 6.500 0 0 0 13 0M12 17.500V21"/>'),el:ik('<path d="M8 13V5.500a1.500 1.500 0 0 1 3 0V11m0-6.500a1.500 1.500 0 0 1 3 0V11m0-4.500a1.500 1.500 0 0 1 3 0V14c0 4-2.500 7-6 7-3 0-4.500-1.500-6-4.500L3.500 13c-.6-1.300 1.200-2.300 2.200-1.200L8 14"/>'),carpi:ik('<path d="M6 6l12 12M18 6L6 18"/>'),tik:ik('<path d="M5 12.500l4.500 4.500L19 7"/>'),dur:ik('<path d="M8 5v14M16 5v14"/>'),oyna:ik('<path d="M8 5l11 7-11 7z"/>'),geri:ik('<path d="M14 6l-6 6 6 6"/>'),tekrar:ik('<path d="M5 12a7 7 0 1 0 2.500-5.400M5 4v4h4"/>'),
+ acilis:ik('<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600l1.400 1.400M17 17l1.400 1.400M18.400 5.600L17 7M7 17l-1.400 1.400"/>'),ders:ik('<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M7 9h6M7 12h3M9 20l3-4 3 4"/>'),alis:ik('<path d="M4 7h4V4a2 2 0 0 1 4 0v3h5v5h1a2 2 0 0 1 0 4h-1v4H4z"/>'),kelime:ik('<rect x="4" y="7" width="12" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-2M7.500 17l2.500-6 2.500 6M8.300 15h3.400"/>'),dinle:ik('<path d="M4 15v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4.500" height="6.500" rx="2"/><rect x="16.500" y="14" width="4.500" height="6.500" rx="2"/>'),oku:ik('<path d="M12 6.500C10 5 7 4.500 3 4.500V18c4 0 7 .5 9 2 2-1.500 5-2 9-2V4.500c-4 0-7 .5-9 2zM12 6.500V20"/>'),konus:ik('<path d="M20 4H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h3v4l5-4h8a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1zM8 9h8M8 12.500h5"/>'),yaz:ik('<path d="M4 20l1-5L16.500 3.500a2.100 2.100 0 0 1 3 0l1 1a2.100 2.100 0 0 1 0 3L9 19zM14.500 5.500l4 4"/>'),quiz:ik('<path d="M7 4h10v6a5 5 0 0 1-10 0zM7 6H4c0 3 1 5 3.500 5M17 6h3c0 3-1 5-3.500 5M12 15v3M8 21h8M10 18h4"/>'),ev:ik('<path d="M4 11l8-7 8 7v9h-5.500v-5.500h-5V20H4z"/>'),kitap:ik('<path d="M5 4h14v16H7a2 2 0 0 1-2-2zM5 18a2 2 0 0 1 2-2h12"/>')};
 
 /* ---- soru bileşeni ----
  tür: b boşluk, m seçmeli, s sırala, c çevir, d düzelt, t doğru/yanlış, y duy-yaz */
 const dogruMetin=a=>a[0]==='b'?a[1].replace('___',a[2]).replace(/\s*\([^)]*\)$/,''):a[0]==='m'?a[2][0]:a[0]==='t'?(a[2]?'Doğru':'Yanlış'):a[0]==='s'?a[2]:a[0]==='y'?a[1]:a[2][0];
-const BASLIK={b:'Boşluğu doldurun',s:'Kelimeleri sıraya dizin',c:'İngilizcesini yazın',d:'Bu cümlede bir hata var. Doğrusunu yazın',y:'Duyduğunuzu yazın'};
+const BASLIK={m:'Doğru olanı seçin',t:'Doğru mu, yanlış mı?',b:'Boşluğu doldurun',s:'Kelimeleri sıraya dizin',c:'İngilizcesini yazın',d:'Bu cümlede bir hata var. Doğrusunu yazın',y:'Duyduğunuzu yazın'};
 /* girişi kurar; oku() cevabı verir, dogru(v) denetler */
 function soruKur(k,a,n,degisti){
  const t=a[0];let v='';const ver=x=>{v=x;degisti?.(v)};
@@ -111,18 +112,21 @@ function soruKur(k,a,n,degisti){
 function dogruMu(a,v){switch(a[0]){case'b':return ESIT(v,[a[2]]);case'm':return v===a[2][0];case't':return v===(a[2]?'Doğru':'Yanlış');case's':return ESIT(v,[a[2]]);case'y':return ESIT(v,[a[1]]);default:return ESIT(v,a[2])}}
 /* yanlış yazılan cümlede farkı göster */
 function farkHTML(dogru,v){return OS.align(dogru,v||'').map(([w,ok])=>ok?esc(w):`<mark>${esc(w)}</mark>`).join(' ')}
+const OVGU=['Doğru!','Çok güzel!','Aynen öyle!','Harika!'];let TUS=null;addEventListener('keydown',e=>TUS?.(e));
+/* çekmece yükselince içerik altında kalmasın */
+const altOlc=a=>document.documentElement.style.setProperty('--alt',(a?a.offsetHeight:88)+'px')||a&&$('.sec.dogru')?.scrollIntoView({block:'nearest'});
 /* soru dizisi: yanlışlar sonda bir kez daha gelir */
 function soruDizisi(k,n,L,{bitti,ilerle,yeniden=true,hataYaz=true,sesli=true}={}){
- let sira=L.map((a,i)=>({a,i,ilk:true})),x=0,ilkDogru=0;const top=L.length;
- const ciz=()=>{SES.sus();if(x>=sira.length)return bitti({dogru:ilkDogru,top});
-  const{a,ilk}=sira[x];ilerle?.(x/sira.length);k.innerHTML='';const kutu=el(`<div class="tekli"><p class="sayac">${ilk?`${x+1} / ${top}`:'Yanlış yaptığınız soru, bir daha'}</p></div>`);k.append(kutu);
+ k.closest('.evre')?.classList.toggle('sorulu',!k.parentNode.querySelector('.kaset'));let sira=L.map((a,i)=>({a,i,ilk:true})),x=0,ilkDogru=0;const top=L.length;
+ const ciz=()=>{SES.sus();window.ILER?.(x/sira.length);if(x>=sira.length)return bitti({dogru:ilkDogru,top});
+  const{a,ilk}=sira[x];ilerle?.(x/sira.length);k.innerHTML='';altOlc();const kutu=el(`<div class="tekli"><p class="sayac">${ilk?`${x+1} / ${top}`:'Yanlış yaptığınız soru, bir daha'}</p></div>`);k.append(kutu);
   const alt=el('<div class="cevap-alt"><div class="geri" role="status"></div><button class="ana buyuk" disabled>Kontrol et</button></div>'),b=$('button',alt),geri=$('.geri',alt);
-  const q=soruKur(kutu,a,n,v=>b.disabled=!v);k.append(alt);let kontrol=false;if(matchMedia('(min-width:800px)').matches)q.odak();if(a[0]==='y')SES.cal(n,'en',a[1]);
+  const q=soruKur(kutu,a,n,v=>b.disabled=!v);const gv=$('.govde',kutu);if(gv){const s=el(`<div class="qs">${dakik('n',92)}<div class="balonlu"></div></div>`);gv.before(s);$('.balonlu',s).append(gv)}k.append(alt);let kontrol=false;if(matchMedia('(min-width:800px)').matches)q.odak();if(a[0]==='y')SES.cal(n,'en',a[1]);
   const git=()=>{if(kontrol){x++;return ciz()}if(b.disabled)return;kontrol=true;const v=q.oku(),ok=dogruMu(a,v);q.kilit(ok);if(ok&&ilk)ilkDogru++;
    if(!ok){if(yeniden&&ilk)sira.push({a,i:sira[x].i,ilk:false});if(hataYaz&&ilk&&a[0]!=='y'&&a[0]!=='t')hataEkle(n,a)}
-   const d=dogruMetin(a),yazili='bscdy'.includes(a[0]);geri.className='geri '+(ok?'iyi':'kotu');
-   geri.innerHTML=`<b>${ok?'Doğru.':'Doğrusu:'}</b> ${ok?'':`<span ${yazili?'lang="en"':''}>${yazili&&a[0]!=='b'?farkHTML(d,v):ing(d)}</span>`}${a[3]?`<span class="neden">${ing(a[3])}</span>`:''}`;
-   if(sesli&&yazili&&a[0]!=='y')SES.cal(n,'en',d);b.textContent='Devam et';b.focus({preventScroll:true})};
-  b.onclick=git;kutu.onkeydown=e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();git()}}};
+   const d=dogruMetin(a),yazili='bscdy'.includes(a[0]);geri.className='geri '+(ok?'iyi':'kotu');alt.classList.add('acik',ok?'iyi':'kotu');
+   geri.innerHTML=`${dakik(ok?'mutlu':'uzgun',72)}<b>${ok?OVGU[ilkDogru%OVGU.length]:'Doğrusu şöyle:'}</b>${ok?'':`<span class="cev1" ${yazili?'lang="en"':''}>${yazili&&a[0]!=='b'?farkHTML(d,v):ing(d)}</span>`}${a[3]?`<span class="neden">${ing(a[3])}</span>`:''}`;
+   if(sesli&&yazili&&a[0]!=='y')SES.cal(n,'en',d);b.textContent='Devam et';b.focus({preventScroll:true});altOlc(alt)};
+  TUS=e=>{if(!kutu.isConnected||e.target.matches('input,textarea')||$('.perde'))return;const s=$$('.sec',kutu)[+e.key-1];if(s&&!s.disabled)s.click();else if(e.key==='Enter'&&!e.target.closest('button,a')){e.preventDefault();git()}};b.onclick=git;kutu.onkeydown=e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();git()}}};
  ciz()}
 function hataEkle(n,a){const id=n+'|'+a[1];const v=S.hata.find(h=>h.id===id);if(v){v.k=0;v.t=gunEkle(gunStr(),1)}else S.hata.push({id,n,a,k:0,t:gunEkle(gunStr(),1)});if(S.hata.length>120)S.hata.shift();kaydet()}

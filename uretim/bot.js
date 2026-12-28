@@ -1,5 +1,5 @@
-window.__bot=(n,yanlisOran)=>{SES.hiz=14;const g=()=>VERI[n];let son='',ay=0;window.__log=[];const t=setInterval(()=>{const k=document.querySelector('.sahne');if(!k)return;
- const vis=e=>e&&!e.disabled&&!e.hidden&&e.offsetParent;const im=location.hash+k.innerHTML.length;if(im===son)ay++;else{ay=0;son=im}
+window.__bot=(n,yanlisOran)=>{SES.hiz=14;const g=()=>VERI[n];let son='',ay=0;window.__log=[];const t=setInterval(()=>{const gc=document.querySelector('.gecis');if(gc)return gc.click();const k=document.querySelector('.sahne');if(!k)return;
+ const vis=e=>e&&!e.disabled&&!e.hidden&&e.getClientRects().length;const im=location.hash+k.innerHTML.length;if(im===son)ay++;else{ay=0;son=im}
  if(ay===120)window.__log.push('TAKILDI '+location.hash+' '+k.innerText.slice(0,200));
  const yaz=(i,v)=>{i.value=v;i.dispatchEvent(new Event('input',{bubbles:true}))};
  const btn=[...k.querySelectorAll('button.ana.buyuk')].filter(vis).pop();
