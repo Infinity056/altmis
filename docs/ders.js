@@ -83,7 +83,7 @@ ADIMLAR.oku=(k,n,g,bit)=>{const O=g.oku;const e=evre(k,O.ad,`${O.tur}. Baştan s
   let bak=false;const b=el('<button class="ana buyuk">Kontrol et</button>');b.onclick=()=>{if(bak){b.disabled=true;return bit({dogru:p+L.filter(x=>x[2]).length,top:O.sor.length+L.length})}bak=true;let ok=0;L.forEach(x=>{x[2]=x[0].value.trim().toLowerCase().replace(/’/g,"'")===x[1].toLowerCase().replace(/’/g,"'");if(x[2])ok++;x[0].classList.add(x[2]?'dogru':'yanlis');x[0].disabled=true;if(!x[2])x[0].after(el(`<ins>${esc(x[1])}</ins>`))});f.className='geri '+(ok===L.length?'iyi':'kotu');ca.classList.add('acik',ok===L.length?'iyi':'kotu');f.innerHTML=`${dakik(ok===L.length?'mutlu':'n',72)}<b>${L.length} boşluktan ${ok} tanesi doğru</b>`;b.textContent='Konuşmaya geç';altOlc(ca)};ca.append(b)}};
 
 /* ---------- 7. Konuşma ---------- */
-const ROLKISI=[0,'Tom','Maria','Görevli','Maria','Ms Clark','Kenji','Elif','Elif','Görevli','Grace'];
+const ROLKISI=[0,'Tom','Maria','Görevli','Maria','Ms Clark','Kenji','Elif','Elif','Görevli','Grace','Lena','Elif','Maria','Grace','Ms Clark'];
 /* cümleyi Dakik'in balonuna al */
 const dakikle=h=>{const q=el(`<div class="qs konusan-qs">${dakik('n',92,0,'konusan')}<div class="balonlu"></div></div>`);h.before(q);$('.balonlu',q).append(h)};
 ADIMLAR.konus=(k,n,g,bit)=>{const C=g.konus;let i=0,puan=[];

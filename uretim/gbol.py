@@ -4,7 +4,7 @@ import json,os,sys,re,wave,difflib,unicodedata,numpy as np
 from faster_whisper import WhisperModel
 from rapidfuzz.distance import Levenshtein,Indel
 i,n=int(sys.argv[1]),int(sys.argv[2]);sec=sys.argv[3:]
-L=[o for o in json.load(open('gliste.json'))+(json.load(open('kalan.json')) if os.path.exists('kalan.json') else []) if os.path.exists(f"gem/{o['id']}.wav") and (not sec or o['id'] in sec)]
+L=[o for o in json.load(open('gliste.json'))+sum([json.load(open(f)) for f in('kalan.json','yeni.json') if os.path.exists(f)],[]) if os.path.exists(f"gem/{o['id']}.wav") and (not sec or o['id'] in sec)]
 L=[o for o in L if not os.path.exists(f"gem/{o['id']}.json") or os.path.getmtime(f"gem/{o['id']}.json")<os.path.getmtime(f"gem/{o['id']}.wav")][i::n]
 m=None
 def model():

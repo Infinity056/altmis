@@ -1,0 +1,47 @@
+/* Cümle atölyesi: üç motor (fiil, be, there is). Parçayı değiştirin, cümlenin nasıl değiştiğini görün; sonra üretilmiş sorularla pekiştirin. */
+'use strict';
+const sonUnlu=s=>[...s.toLocaleLowerCase('tr')].reverse().find(c=>'aeıioöuü'.includes(c)),DAR={a:'ı',ı:'ı',e:'i',i:'i',o:'u',u:'u',ö:'ü',ü:'ü'},dar=(s,v)=>v||DAR[sonUnlu(s)],lar=s=>'aıou'.includes(sonUnlu(s))?'lar':'ler';
+/* [kod, İngilizce, Türkçe, kişi eki türü] */
+const KISILER=[['i','I','Ben','b'],['you','you','Siz','s'],['he','he','O (erkek)','o'],['she','she','O (kadın)','o'],['elif','Elif','Elif','o'],['we','we','Biz','z'],['they','they','Onlar','l']];
+/* [yalın, he/she biçimi, devamı, Türkçe devamı, geniş zaman, olumsuz kök] */
+const FIILLER=[['drink','drinks','coffee','kahve','içer','içme'],['work','works','at night','geceleri','çalışır','çalışma'],['live','lives','here','burada','yaşar','yaşama'],['study','studies','English','İngilizce','çalışır','çalışma'],['go','goes','to school','okula','gider','gitme'],['eat','eats','fish','balık','yer','yeme'],['have','has','breakfast','kahvaltı','eder','etme'],['watch','watches','films','film','izler','izleme'],['speak','speaks','German','Almanca','konuşur','konuşma'],['get up','gets up','early','erken','kalkar','kalkma'],['drive','drives','a taxi','taksi','kullanır','kullanma'],['like','likes','cats','kedileri','sever','sevme']];
+/* [tekil, çoğul, Türkçe, ünlü istisnası] */
+const HALLER=[['tired','tired','yorgun'],['hungry','hungry','aç'],['happy','happy','mutlu'],['busy','busy','meşgul','ü'],['at home','at home','evde'],['a teacher','teachers','öğretmen'],['an engineer','engineers','mühendis']];
+const VARLIK=[['table','tables','masa'],['chair','chairs','sandalye'],['key','keys','anahtar'],['cat','cats','kedi'],['egg','eggs','yumurta'],['milk',null,'süt'],['bread',null,'ekmek']],YERLER=[['in the kitchen','Mutfakta'],['in the garden','Bahçede'],['under the bed','Yatağın altında'],['next to the door','Kapının yanında']];
+const SIKLIK=[['','',''],['always','her zaman'],['often','sık sık'],['sometimes','bazen'],['never','asla']];
+const bas=s=>s.charAt(0).toUpperCase()+s.slice(1),basTr=s=>s.charAt(0).toLocaleUpperCase('tr')+s.slice(1);
+const kisiEk=(s,p,v)=>{const u=dar(s,v),un=/[aeıioöuü]$/i.test(s),y=un?'y':'';return p==='b'?s+y+u+'m':p==='s'?s+'s'+u+'n'+u+'z':p==='z'?s+y+u+'z':p==='l'?s+lar(s):s};
+const soruEk=(s,p,v)=>{const u=dar(s,v);return p==='b'?`${s} m${u}y${u}m`:p==='s'?`${s} m${u}s${u}n${u}z`:p==='z'?`${s} m${u}y${u}z`:p==='l'?`${s}${lar(s)} m${dar(lar(s))}`:`${s} m${u}`};
+/* durum → {P:[[parça, rol]], tr, not, en, kis} ; tur: duz, olumsuz, soru */
+function cumle(q){const{motor,tur}=q;
+ if(motor==='var'){const[t,c,tr]=VARLIK[q.v],[ye,yt]=YERLER[q.y],say=!!c,cok=say&&q.cok,be=cok?'are':'is',mik=say&&!cok?(/^[aeiou]/.test(t)?'an':'a'):tur==='duz'?'some':'any',ad=cok?c:t,trm=say&&!cok?(tur==='olumsuz'?'':'bir '):tur==='duz'?(say?'birkaç ':'biraz '):'hiç ';
+  const P=tur==='soru'?[[bas(be),'yar'],['there','kisi'],[mik,'mik'],[ad,'fiil'],[ye,'son']]:[['There','kisi'],[be+(tur==='olumsuz'?"n't":''),'yar'],[mik,'mik'],[ad,'fiil'],[ye,'son']];
+  return{P,tr:`${yt} ${trm}${tr} ${tur==='duz'?'var':tur==='olumsuz'?'yok':'var mı'}${tur==='soru'?'?':'.'}`,not:tur==='soru'?`Soruda ${be} başa geçer.${mik==='any'?' some yerine any gelir.':''}`:tur==='olumsuz'?`${be} kelimesine n't eklenir.${mik==='any'?' some yerine any gelir.':''}`:!say?`${t} İngilizcede sayılmaz: çoğul eki almaz, is ile kullanılır.`:cok?'Birden fazla: are ve çoğul -s.':'Tek bir şey: is ve a / an.'}}
+ const[kod,en,tr,ek]=KISILER[q.k],ucu=ek==='o',cog=ek==='z'||ek==='l',Kb=kod==='i'?'I':en,trK=ucu?tr+' ':'';
+ if(motor==='be'){const[t,c,h,v]=HALLER[q.h],ad=cog?c:t,be=kod==='i'?'am':ucu?'is':'are',P=tur==='soru'?[[bas(be),'yar'],[Kb,'kisi'],[ad,'son']]:[[bas(Kb),'kisi'],[be,'yar'],...(tur==='olumsuz'?[['not','not']]:[]),[ad,'son']];
+  return{P,tr:basTr(trK+(tur==='duz'?kisiEk(h,ek,v):tur==='soru'?soruEk(h,ek,v)+'?':h+' '+kisiEk('değil',ek)))+(tur==='soru'?'':'.'),not:tur==='soru'?`Cümlede fiil yok, o yüzden do kullanılmaz. ${bas(be)} başa geçer.`:tur==='olumsuz'?`${be} kelimesinden sonra not gelir.`:cog&&t!==c?'Birden fazla kişi: a / an düşer, isim -s alır.':`${Kb} ile ${be} kullanılır.`}}
+ const[y,s3,o,to,gz,ol]=FIILLER[q.f],[sk,st]=SIKLIK[q.s||0],hic=sk==='never',yar=ucu?'does':'do',P=tur==='soru'?[[bas(yar),'yar'],[Kb,'kisi'],...(sk?[[sk,'sik']]:[]),[y,'fiil'],[o,'son']]:tur==='olumsuz'?[[bas(Kb),'kisi'],[yar+"n't",'yar'],...(sk?[[sk,'sik']]:[]),[y,'fiil'],[o,'son']]:[[bas(Kb),'kisi'],...(sk?[[sk,'sik']]:[]),[ucu?s3:y,'fiil'],[o,'son']];
+ const nu=ol+'z',tf=tur==='soru'?soruEk(gz,ek)+'?':tur==='olumsuz'||hic?(ek==='b'?ol+'m':ek==='z'?ol+'y'+dar(ol)+'z':kisiEk(nu,ek)):kisiEk(gz,ek);
+ return{P,tr:basTr(`${trK}${st?st+' ':''}${to} ${tf}`)+(tur==='soru'?'':'.'),not:tur==='soru'?`${bas(yar)} başa gelir, fiil yalın kalır${ucu?': -s does içinde':''}.`:tur==='olumsuz'?`${yar}n't gelir, fiil yalın kalır${ucu?': -s does içinde':''}.`:hic?`never zaten olumsuz, ikinci bir olumsuz gelmez.${ucu?` ${Kb} ile fiil yine -s alır.`:''}`:ucu?`${kod==='elif'?'Elif, yani she':Kb} ile fiil -s alır: ${y} → ${s3}.`:`${Kb} ile fiil yalın kalır.`}}
+const enMetni=c=>c.P.map(p=>p[0]).join(' ');const cumleEn=(q,c=cumle(q))=>enMetni(c)+(q.tur==='soru'?'?':'.');
+const rast=n=>Math.random()*n|0;
+/* bilinen konulara göre rastgele durum */
+const rastDurum=(ders=99)=>{const M=['be'];if(ders>=6)M.push('fiil','fiil');if(ders>=11)M.push('var','var');const motor=M[rast(M.length)],T=['duz','olumsuz','soru'];const tur=motor==='fiil'&&ders<7?'duz':T[rast(3)];let s=ders>=9&&rast(3)===0?1+rast(4):0;if(s===4&&tur!=='duz'||s===3&&tur!=='duz')s=0;return{motor,tur,k:rast(KISILER.length),f:rast(FIILLER.length),h:rast(HALLER.length),v:rast(VARLIK.length),y:rast(YERLER.length),cok:!!rast(2),s}};
+const zayif=q=>q.motor+'-'+q.tur;
+/* üretilmiş soru: çeviri ya da dönüştürme */
+function uretSoru(ders){let q=rastDurum(ders);const Z=S.atolye||{};for(let i=0;i<3;i++){const r=rastDurum(ders),o=x=>{const z=Z[zayif(x)];return z?z[0]/z[1]:.5};if(o(r)<o(q))q=r}
+ const c=cumle(q),en=cumleEn(q,c),don=q.tur!=='duz'&&rast(2);let a;
+ if(don){const d={...q,tur:'duz'};a=[q.tur==='soru'?'q':'o',cumleEn(d),[en],c.not]}else a=['c',c.tr,[en],c.not];a.n=0;a.z=zayif(q);return a}
+const atolyeYaz=(a,ok)=>{if(!a.z)return;S.atolye||={};const z=S.atolye[a.z]||=[0,0];z[1]++;if(ok)z[0]++;if(z[1]>20){z[0]/=2;z[1]/=2}kaydet()};
+const dersim=()=>Math.max(1,(siradaki()||TOPLAM+1)-1,...Object.keys(S.gun).map(Number).filter(n=>S.gun[n]?.adim.ders));
+TEKRAR.atolye=m=>{const k=odaKur(m,'Cümle atölyesi','b-alis atolyeoda');let q={motor:'fiil',tur:'duz',k:3,f:0,h:0,v:0,y:0,cok:false,s:0},once=[];
+ const kur=()=>{const e=evre(k,'','');e.append(el('<div class="tezgah"><div class="motorlar" role="group" aria-label="Cümle türü"></div><div class="cumleg" aria-live="polite"></div><p class="trk"></p><p class="aciklama"></p><button class="ik" data-d>'+IK.ses+'Dinle</button></div>'));const A=el('<div class="ayarlar"></div>');e.append(A);
+  const parca=(ad,L,sec,f)=>{const d=el(`<div class="ayar"><h3>${ad}</h3><div role="group" aria-label="${ad}">${L.map(([v,t,kap],i)=>`<button data-i="${i}" ${kap?'disabled':''} aria-pressed="${v===sec}">${esc(t)}</button>`).join('')}</div></div>`);$$('button',d).forEach(b=>b.onclick=()=>{f(L[+b.dataset.i][0]);efekt('tik');ciz()});A.append(d)};
+  const ciz=()=>{const c=cumle(q),M=$('.motorlar',e),G=$('.cumleg',e);M.innerHTML=[['fiil','Ne yapar?','works'],['be','Nedir, nasıldır?','is'],['var','Ne var?','there is']].map(([v,t,en])=>`<button data-m="${v}" aria-pressed="${q.motor===v}">${t}<small lang="en">${en}</small></button>`).join('');$$('button',M).forEach(b=>b.onclick=()=>{q.motor=b.dataset.m;efekt('tik');once=[];ciz()});
+   const yeni=c.P.map(p=>p[1]+p[0]);G.innerHTML=c.P.map((p,i)=>`<span lang="en" class="r-${p[1]} ${once.length&&!once.includes(yeni[i])?'degisti':''}">${esc(p[0])}</span>`).join('')+`<span class="nokta">${q.tur==='soru'?'?':'.'}</span>`;once=yeni;$('.trk',e).textContent=c.tr;$('.aciklama',e).textContent=c.not;
+   A.innerHTML='';parca('Cümle',[['duz','Düz'],['olumsuz','Olumsuz',q.motor==='fiil'&&q.s===4],['soru','Soru',q.motor==='fiil'&&q.s===4]],q.tur,v=>q.tur=v);
+   if(q.motor==='var'){parca('Ne',VARLIK.map((x,i)=>[i,x[0]]),q.v,v=>q.v=v);if(VARLIK[q.v][1])parca('Kaç tane',[[false,'Bir tane'],[true,'Birden fazla']],q.cok,v=>q.cok=v);parca('Nerede',YERLER.map((x,i)=>[i,x[0]]),q.y,v=>q.y=v)}
+   else{parca('Kim',KISILER.map((x,i)=>[i,x[1]]),q.k,v=>q.k=v);if(q.motor==='be')parca('Nasıl, ne',HALLER.map((x,i)=>[i,x[0]]),q.h,v=>q.h=v);else{parca('Fiil',FIILLER.map((x,i)=>[i,x[0]]),q.f,v=>q.f=v);parca('Ne sıklıkta',SIKLIK.map((x,i)=>[i,x[0]||'Belirtme',i>=3&&q.tur!=='duz']),q.s,v=>{q.s=v})}}};
+  $('[data-d]',e).onclick=()=>{SES.sus();SES.cihaz('en',cumleEn(q),SES.hiz)};ciz();devamBtn(e,'On soruyla deneyin',calis)};
+ const calis=()=>{const d=evre(k,'').appendChild(el('<div></div>')),L=[],G=new Set();for(let i=0;i<200&&L.length<10;i++){const a=uretSoru(dersim());if(!G.has(a[1])){G.add(a[1]);L.push(a)}}soruDizisi(d,0,L,{hataYaz:false,cevap:atolyeYaz,bitti:r=>{efekt('bitti');const e=evre(k,'','');e.append(el(`<div class="bitis">${dakik('zafer',150)}<h2>${r.top} cümleden ${r.dogru} doğru</h2><p class="ac">Sorular her seferinde yeniden üretilir. Zorlandığınız cümle türü daha sık gelir.</p></div>`));e.append(el('<a class="sade" href="#pratik">Pratiğe dön</a>'));devamBtn(e,'On soru daha',calis)}})};
+ kur()};

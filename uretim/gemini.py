@@ -24,6 +24,8 @@ def yap(o):
     sc={"multiSpeakerVoiceConfig":{"speakerVoiceConfigs":[{"speaker":a,**tek(SES[a])} for a in ad]}} if len(ad)==2 else tek(SES[ad[0]])
     if len(ad)==1:ham='\n\n'.join(L+['Goodbye.']);txt=Y['rol']+ham
   else:M=['gemini-3.1-flash-tts-preview','gemini-2.5-flash-preview-tts','gemini-3.8-flash-lite-tts'];ham='\n\n'.join(L+['Goodbye.']);txt=Y[t]+ham;sc=tek(OKUYAN if t=='en' else SES[ROL[int(o['n'])]])
+  if o.get('model'):M=[o['model']]
+  if o.get('okur'):sc=tek(o['okur'])
   h='';ham=txt if t=='tr' else ham
   for m in M: # 3.8 modelleri yönergeyi de okur, onlara düz metin gider
     for d in range(3):
@@ -36,6 +38,6 @@ def yap(o):
       except Exception as e:h=repr(e)
   return o['id'],'HATA '+h[:300]
 if __name__=='__main__':
-  L=[o for o in json.load(open('gliste.json'))+(json.load(open('kalan.json')) if os.path.exists('kalan.json') else []) if not sys.argv[1:] or any(o['id'].startswith(x) for x in sys.argv[1:])]
+  L=[o for o in json.load(open('gliste.json'))+sum([json.load(open(f)) for f in('kalan.json','yeni.json') if os.path.exists(f)],[]) if not sys.argv[1:] or any(o['id'].startswith(x) for x in sys.argv[1:])]
   with ThreadPoolExecutor(4) as ex:
     list(ex.map(lambda o:print(*yap(o),flush=True),L))

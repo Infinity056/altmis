@@ -22,7 +22,7 @@ const E=[
 const AD={did:'Tek olumsuz yeter',be:'Gereksiz am / is / are'};
 window.DENET=function(metin){return OS.split(metin).map(s=>{const t=s.replace(/[’‘]/g,"'");const F=[],B=[];
  for(const[re,fn]of E){re.lastIndex=0;let m;while((m=re.exec(t))){const r=fn(m,t);if(r&&r[0]!==m[0])(r[1]==='buyuk'?B:F).push({k:r[1],a:m.index,b:m.index+m[0].length,fix:r[0],ek:1})}}
- for(const f of OS.inspect(s,{past:/\b(yesterday|last (week|night|year))\b/i.test(s)}))F.push(f);F.push(...B);
+ for(const f of OS.inspect(s,{past:/\b(yesterday|last (week|night|year))\b/i.test(s)}))if(!(f.k==='art'&&/^(a|an|the) /i.test(f.fix)&&/^\s*\d/.test(s.slice(f.b))))F.push(f);F.push(...B);
  const o=[];for(const f of F)if(!o.some(x=>f.a<x.b&&x.a<f.b))o.push(f);o.sort((x,y)=>x.a-y.a);
  return{s:t,F:o.map(f=>({...f,ad:f.ek&&AD[f.k]||OS.KIND[f.k].t,neden:OS.KIND[f.k].s}))}})};
 /* cevap karşılaştırma: kısaltmalar ve noktalama önemsiz, dil hatası önemli */

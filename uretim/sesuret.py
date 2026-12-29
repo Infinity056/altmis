@@ -5,7 +5,7 @@ os.makedirs('onbellek',exist_ok=True)
 L=json.load(open('liste.json'));it={}
 for n in L:
   for f,d,s,t in L[n]: it[hashlib.md5(f'{s}|{t}'.encode()).hexdigest()[:16]]=(d,s,t)
-todo=[(h,*v) for h,v in sorted(it.items()) if v[0]==sys.argv[1] and not os.path.exists(f'onbellek/{h}.wav')]
+todo=[(h,*v) for h,v in sorted(it.items()) if v[0].startswith(sys.argv[1]) and not os.path.exists(f'onbellek/{h}.wav')]
 if sys.argv[1]=='en':
   i,n=int(sys.argv[2]),int(sys.argv[3]);todo=todo[i::n]
   import onnxruntime as rt;from kokoro_onnx import Kokoro

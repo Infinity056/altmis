@@ -11,7 +11,7 @@ for(const [n,g] of Object.entries(G)){
  (g.alis||[]).concat(g.quiz?.dil||[],g.odev.soru).forEach(a=>{const c='cd'.includes(a[0])?a[2]:a[0]==='s'?[a[2]]:[];c.forEach(t=>bak(n,t,'cevap'));if(a[0]==='d'&&w.ESIT(a[1],a[2]))L('hata sorusu zaten doğru',n,a);if(a[0]==='b'&&!a[1].includes('___'))L('boşluk yok',n,a)});
  const E={};g.kelime.forEach(x=>E[x[0].toLowerCase()]=1);const eks=new Set();
  for(const q of[g,g.quiz||{}])(q.oku?.p||[]).concat((q.dinle?.satir||[]).map(s=>s[1])).join(' ').match(/[A-Za-zé'’]+/g)?.forEach(x=>{if(!w.sozBak(x)&&!E[x.toLowerCase()])eks.add(x)});
- const ozel=/^(Elif|Tom|Maria|Kenji|Ana|Izmir|Clark|Luis|Leo|Sara|Seville|Carlos|Tokyo|Lena|Berlin|Peter|Eva|Rosa|Dan|Ali|Kaya|Trabzon|Emma|Grace|Demir|Kate|[A-Z])('s|’s)?$/;const e2=[...eks].filter(x=>!ozel.test(x));if(e2.length)L('sözlükte yok',n,e2.join(' '));
+ const ozel=/^(Elif|Tom|Maria|Kenji|Ana|Izmir|Clark|Luis|Leo|Sara|Seville|Carlos|Tokyo|Lena|Berlin|Peter|Eva|Rosa|Dan|Biscuit|LOST|Ali|Kaya|Trabzon|Emma|Grace|Demir|Kate|[A-Z])('s|’s)?$/;const e2=[...eks].filter(x=>/[a-z]/i.test(x)&&!ozel.test(x));if(e2.length)L('sözlükte yok',n,e2.join(' '));
 }
 const kotu=["My name Deniz.","I student.","I am student.","She is engineer.","I am go to work.","He like tea.","My mother work in a hospital.","My father tired.","She don't like fish.","I from Turkey.","I am from Turkish.","He doesn't likes tea.","I am a engineer.","I go to home.","They is here.","I get up in monday.","i am turkish.","I have two sister.","She teacher."];
 for(const k of kotu)if(!w.DENET(k).some(x=>x.F.length))L('YAKALAMADI',k);else console.log(k,'→',w.DENET(k).map(x=>x.F.map(f=>f.fix+' ['+f.ad+']').join('; ')).join());
